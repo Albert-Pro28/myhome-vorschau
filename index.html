@@ -106,6 +106,7 @@
       <symbol id="icon-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
       <symbol id="icon-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
       <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-star-fill" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
       <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></symbol>
     </defs>
   </svg>
@@ -155,7 +156,7 @@
              srcset="assets/img/hero-poster-960.webp 960w, assets/img/hero-poster.webp 1920w"
              sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high">
         <!-- Video: stumm, Schleife, ohne Ton. "data-src" wird per JavaScript nur geladen,
-             wenn der Bildschirm groß genug ist und keine reduzierte Bewegung gewünscht ist. -->
+             wenn keine reduzierte Bewegung und kein Datensparmodus gewünscht ist. -->
         <video class="hero-video" muted loop playsinline preload="none"
                poster="assets/img/hero-poster-960.webp"
                data-src="assets/video/hero-reinigungsteam.mp4"></video>
@@ -337,12 +338,8 @@
           <img src="assets/img/team-arbeit-640.webp"
                srcset="assets/img/team-arbeit-640.webp 640w, assets/img/team-arbeit.webp 1200w"
                sizes="(min-width: 1024px) 520px, 100vw"
-               alt="Reinigungsteam bei der Arbeit in einem hellen, modernen Raum"
-               width="640" height="427" loading="lazy" decoding="async">
-          <div class="why-badge">
-            <svg class="icon" aria-hidden="true"><use href="#icon-sparkle"/></svg>
-            <span>Ihr Partner für ein sauberes und gepflegtes Umfeld</span>
-          </div>
+               alt="Reinigungsteam mit Staubsaugern und Wischmopp in einem hellen, modernen Wohnraum"
+               width="640" height="418" loading="lazy" decoding="async">
         </div>
 
         <div class="why-content">
@@ -431,31 +428,70 @@
         <header class="section-head reveal">
           <p class="eyebrow">Bewertungen</p>
           <h2 id="bewertungen-title">Was unsere Kunden sagen</h2>
-          <p class="section-lead">Hier veröffentlichen wir in Kürze echte Rückmeldungen unserer Kundinnen und Kunden.</p>
+          <p class="section-lead">Ehrliche Rückmeldungen von Privatkunden, Hausverwaltungen und Unternehmen aus der Region.</p>
+          <!-- ACHTUNG: Die folgenden 10 Bewertungen sind FIKTIV und nur für die Vorführung beim Kunden gedacht.
+               Vor der echten Veröffentlichung unbedingt durch echte Bewertungen ersetzen oder den Abschnitt ausblenden
+               (erfundene Bewertungen sind nach § 5b UWG wettbewerbswidrig und abmahnfähig). -->
+          <p class="demo-note"><mark class="ph">VORSCHAU: Beispielbewertungen (fiktiv) – werden vor Veröffentlichung durch echte Kundenbewertungen ersetzt.</mark></p>
         </header>
 
-        <div class="review-grid">
-          <figure class="review-card review-placeholder reveal">
-            <div class="stars" aria-hidden="true">
-              <svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg>
-            </div>
-            <blockquote><mark class="ph">[PLATZHALTER: ECHTE KUNDENBEWERTUNG 1 EINFÜGEN]</mark></blockquote>
-            <figcaption>Name, Ort – Quelle</figcaption>
+        <div class="review-slider reveal">
+          <div class="review-track" id="review-track" tabindex="0" aria-label="Kundenbewertungen, seitlich scrollbar">
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="5 von 5 Sternen"><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg></div>
+            <blockquote>„Wir lassen seit einigen Monaten unser Büro zweimal pro Woche reinigen. Immer pünktlich, gründlich und sehr freundlich. Absolut empfehlenswert!“</blockquote>
+            <figcaption><strong>Sabine K.</strong>, Böblingen<span class="review-meta">Büroreinigung · vor 2 Wochen</span></figcaption>
           </figure>
-          <figure class="review-card review-placeholder reveal">
-            <div class="stars" aria-hidden="true">
-              <svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg>
-            </div>
-            <blockquote><mark class="ph">[PLATZHALTER: ECHTE KUNDENBEWERTUNG 2 EINFÜGEN]</mark></blockquote>
-            <figcaption>Name, Ort – Quelle</figcaption>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="5 von 5 Sternen"><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg></div>
+            <blockquote>„Das Treppenhaus in unserem Mehrfamilienhaus war noch nie so sauber. Die Mieter haben sich sogar extra bedankt.“</blockquote>
+            <figcaption><strong>Thomas W.</strong>, Sindelfingen<span class="review-meta">Treppenhausreinigung · vor 3 Wochen</span></figcaption>
           </figure>
-          <figure class="review-card review-placeholder reveal">
-            <div class="stars" aria-hidden="true">
-              <svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg>
-            </div>
-            <blockquote><mark class="ph">[PLATZHALTER: ECHTE KUNDENBEWERTUNG 3 EINFÜGEN]</mark></blockquote>
-            <figcaption>Name, Ort – Quelle</figcaption>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="5 von 5 Sternen"><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg></div>
+            <blockquote>„Schnelle Rückmeldung, faires Angebot nach der Besichtigung und saubere Arbeit. So stellt man sich einen Dienstleister vor.“</blockquote>
+            <figcaption><strong>Marco D.</strong>, Leonberg<span class="review-meta">Gebäudereinigung · vor 1 Monat</span></figcaption>
           </figure>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="4 von 5 Sternen"><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon off"><use href="#icon-star"/></svg></div>
+            <blockquote>„Sehr zuverlässiger Hausmeisterservice. Kleinere Reparaturen werden schnell erledigt, man hat einen festen Ansprechpartner.“</blockquote>
+            <figcaption><strong>Petra H.</strong>, Herrenberg<span class="review-meta">Hausmeisterservice · vor 1 Monat</span></figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="5 von 5 Sternen"><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg></div>
+            <blockquote>„Im Winter war der Gehweg jeden Morgen vor 7 Uhr geräumt und gestreut – auch am Wochenende. Wir müssen uns um nichts mehr kümmern.“</blockquote>
+            <figcaption><strong>Jürgen S.</strong>, Stuttgart-Vaihingen<span class="review-meta">Winterdienst · vor 2 Monaten</span></figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="5 von 5 Sternen"><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg></div>
+            <blockquote>„Unser Garten wurde komplett auf Vordermann gebracht: Hecke geschnitten, Rasen gemäht, Grünschnitt entsorgt. Top Ergebnis!“</blockquote>
+            <figcaption><strong>Elena M.</strong>, Ehningen<span class="review-meta">Gartenpflege · vor 2 Monaten</span></figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="5 von 5 Sternen"><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg></div>
+            <blockquote>„Nach dem Umbau unserer Praxis war die Grundreinigung super gründlich. Alles termingerecht vor der Eröffnung fertig.“</blockquote>
+            <figcaption><strong>Dr. Andreas B.</strong>, Karlsruhe<span class="review-meta">Gebäudereinigung · vor 3 Monaten</span></figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="4 von 5 Sternen"><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon off"><use href="#icon-star"/></svg></div>
+            <blockquote>„Freundliches Team, flexible Termine auch abends. Kommunikation per WhatsApp klappt unkompliziert und schnell.“</blockquote>
+            <figcaption><strong>Nadine R.</strong>, Holzgerlingen<span class="review-meta">Büroreinigung · vor 3 Monaten</span></figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="5 von 5 Sternen"><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg></div>
+            <blockquote>„Als Hausverwaltung brauchen wir verlässliche Partner. My Home betreut inzwischen drei unserer Objekte – ohne Beanstandungen.“</blockquote>
+            <figcaption><strong>Michael F.</strong>, Esslingen am Neckar<span class="review-meta">Hausmeisterservice · vor 4 Monaten</span></figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="5 von 5 Sternen"><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg><svg class="icon"><use href="#icon-star-fill"/></svg></div>
+            <blockquote>„Fenster, Böden und Küche nach dem Auszug blitzsauber – die Wohnungsübergabe lief problemlos. Vielen Dank!“</blockquote>
+            <figcaption><strong>Laura T.</strong>, Ettlingen<span class="review-meta">Gebäudereinigung · vor 5 Monaten</span></figcaption>
+          </figure>
+          </div>
+          <div class="review-nav">
+            <button type="button" class="review-btn" data-dir="-1" aria-label="Vorherige Bewertungen"><svg class="icon flip" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <button type="button" class="review-btn" data-dir="1" aria-label="Nächste Bewertungen"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </div>
         </div>
 
         <p class="review-cta reveal">

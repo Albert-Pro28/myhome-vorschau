@@ -85,20 +85,36 @@ if (!reduceMotion && "IntersectionObserver" in window) {
 }
 
 /* ---------- 5. Hero-Video ----------
-   Das Video wird nur geladen, wenn:
-   - der Bildschirm mindestens 768 px breit ist (spart mobiles Datenvolumen),
-   - keine reduzierte Bewegung gewünscht ist,
-   - kein Datensparmodus aktiv ist.
-   Sonst bleibt das Standbild sichtbar. */
+   Das Video läuft auf allen Geräten (auch auf dem Handy), außer wenn:
+   - in den Systemeinstellungen "Bewegung reduzieren" aktiv ist,
+   - der Datensparmodus aktiv ist.
+   Dann (oder falls der Browser Autoplay blockiert) bleibt das Standbild sichtbar. */
 const heroVideo = document.querySelector(".hero-video");
 if (heroVideo) {
   const saveData = navigator.connection && navigator.connection.saveData;
-  const bigScreen = window.matchMedia("(min-width: 768px)").matches;
-  if (!reduceMotion && !saveData && bigScreen) {
+  if (!reduceMotion && !saveData) {
     heroVideo.src = heroVideo.dataset.src;
     heroVideo.addEventListener("playing", () => heroVideo.classList.add("is-playing"), { once: true });
     heroVideo.play().catch(() => { /* Autoplay blockiert → Standbild bleibt */ });
   }
+}
+
+/* ---------- 6b. Bewertungs-Slider: Pfeil-Buttons scrollen um eine Karte ---------- */
+const reviewTrack = document.getElementById("review-track");
+if (reviewTrack) {
+  document.querySelectorAll(".review-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = reviewTrack.querySelector(".review-card");
+      const step = card ? card.getBoundingClientRect().width + 20 : reviewTrack.clientWidth;
+      const start = reviewTrack.scrollLeft;
+      const delta = step * Number(btn.dataset.dir);
+      reviewTrack.scrollBy({ left: delta, behavior: reduceMotion ? "auto" : "smooth" });
+      // Sicherheitsnetz: Falls der Browser die weiche Animation nicht ausführt, direkt springen
+      setTimeout(() => {
+        if (Math.abs(reviewTrack.scrollLeft - start) < 5) reviewTrack.scrollBy({ left: delta, behavior: "auto" });
+      }, 700);
+    });
+  });
 }
 
 /* ---------- 6. Kontaktformular ---------- */

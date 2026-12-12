@@ -292,14 +292,6 @@ mark.ph {
 .why-grid { display: grid; gap: 40px; align-items: center; }
 .why-media { position: relative; }
 .why-media img { border-radius: var(--radius); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: var(--shadow); }
-.why-badge {
-  position: absolute; left: 16px; right: 16px; bottom: -22px;
-  display: flex; align-items: center; gap: 12px;
-  background: var(--ink); color: #fff;
-  padding: 14px 18px; border-radius: 12px; font-weight: 500; font-size: .95rem;
-  box-shadow: var(--shadow);
-}
-.why-badge .icon { color: var(--gold); width: 22px; height: 22px; }
 
 .benefits { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
 .benefit { display: flex; gap: 16px; align-items: flex-start; }
@@ -330,16 +322,33 @@ mark.ph {
 .step p { margin: 0; color: var(--muted); font-size: 1rem; }
 
 /* ---------- 11. Bewertungen ---------- */
-.review-grid { display: grid; gap: 20px; }
+/* Slider: Karten nebeneinander, seitlich wischbar (Handy) bzw. per Pfeil-Buttons */
+.review-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 86%;
+  gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px 2px 16px; scrollbar-width: thin;
+}
 .review-card {
   margin: 0; background: #fff; border-radius: var(--radius); padding: 26px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line); scroll-snap-align: start;
+  display: flex; flex-direction: column;
 }
-.review-placeholder { border: 2px dashed #D8D2C2; background: rgba(255, 255, 255, .6); }
 .stars { display: flex; gap: 3px; color: var(--gold); margin-bottom: 14px; }
 .stars .icon { width: 20px; height: 20px; }
-.review-card blockquote { margin: 0 0 14px; font-size: 1.02rem; }
-.review-card figcaption { color: var(--muted); font-size: .92rem; }
+.stars .icon.off { color: #D8D2C2; }
+.review-card blockquote { margin: 0 0 18px; font-size: 1.02rem; flex: 1; }
+.review-card figcaption { color: var(--ink); font-size: .95rem; }
+.review-meta { display: block; color: var(--muted); font-size: .85rem; margin-top: 2px; }
+.review-nav { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
+.review-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+  background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.review-btn:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+.review-btn .icon { width: 20px; height: 20px; }
+.review-btn .icon.flip { transform: rotate(180deg); }
+.demo-note { margin: 14px 0 0; font-size: .85rem; }
 .review-cta { text-align: center; margin: 32px 0 0; color: var(--muted); }
 
 /* ---------- 12. Kontakt ---------- */
@@ -458,11 +467,11 @@ mark.ph {
 
 /* ---------- Tablet (ab 640 px) ---------- */
 @media (min-width: 640px) {
+  .review-track { grid-auto-columns: calc((100% - 20px) / 2); }
   .container { padding-inline: 28px; }
   .hero-actions { flex-direction: row; flex-wrap: wrap; }
   .service-grid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
-  .review-grid { grid-template-columns: repeat(3, 1fr); }
   .form-row { grid-template-columns: 1fr 1fr; }
   .contact-quick { grid-template-columns: 1fr 1fr; }
   .contact-form { padding: 34px; }
@@ -471,6 +480,7 @@ mark.ph {
 
 /* ---------- Desktop (ab 1024 px) ---------- */
 @media (min-width: 1024px) {
+  .review-track { grid-auto-columns: calc((100% - 40px) / 3); }
   :root { --header-h: 80px; }
   body { font-size: 1.0625rem; padding-bottom: 0; }
 
@@ -501,7 +511,6 @@ mark.ph {
 
   .why-grid { grid-template-columns: 1fr 1.1fr; gap: 72px; }
   .why-media img { aspect-ratio: 4 / 5; }
-  .why-badge { left: -24px; right: auto; max-width: 300px; bottom: 36px; }
   .benefits { grid-template-columns: 1fr 1fr; gap: 28px 32px; }
 
   .steps { grid-template-columns: repeat(4, 1fr); gap: 24px; }

@@ -19,7 +19,7 @@ und die Medien unverändert weiterzuverkaufen.
 | `assets/img/hausmeisterservice*.webp` | Karte „Hausmeisterservice“ | Ksenia Chernaya | https://www.pexels.com/de-de/foto/mann-hand-metall-gesichtslos-5691503/ |
 | `assets/img/gartenpflege*.webp` | Karte „Gartenpflege“ | Aleksander Dumała | https://www.pexels.com/de-de/foto/mann-garten-gras-grun-24595771/ |
 | `assets/img/winterdienst*.webp` | Karte „Winterdienst“ | Anurag Jamwal | https://www.pexels.com/de-de/foto/schneeraumung-im-winter-im-vorort-toronto-30731980/ |
-| `assets/img/team-arbeit*.webp` | Abschnitt „Warum My Home“ | Tima Miroshnichenko | https://www.pexels.com/de-de/foto/licht-mann-frau-gebaude-6196693/ |
+| `assets/img/team-arbeit*.webp` | Abschnitt „Warum My Home“ | Tima Miroshnichenko | https://www.pexels.com/de-de/foto/mann-menschen-hausarbeit-drinnen-6195125/ |
 
 ## Schriften
 
