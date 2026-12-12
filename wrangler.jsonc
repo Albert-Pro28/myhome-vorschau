@@ -1,0 +1,9 @@
+// Konfiguration für Cloudflare Workers (statische Website ohne eigenen Code).
+// Cloudflare baut die Seite bei jedem "git push" automatisch neu (Workers Builds).
+{
+  "name": "myhome-vorschau",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
